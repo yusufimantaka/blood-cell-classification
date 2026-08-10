@@ -1,0 +1,23 @@
+# Core
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+tqdm
+
+# Image processing
+opencv-python
+scikit-image
+pillow
+
+# Machine learning
+scikit-learn
+xgboost
+
+# Deep learning
+torch
+torchvision
+
+# Notebook
+ipython
