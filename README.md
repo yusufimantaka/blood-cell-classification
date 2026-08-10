@@ -31,6 +31,8 @@ The dataset is the [Monkeypox Skin Lesion Dataset](https://www.kaggle.com/datase
 
 The image folders are not stored in this repository. To run the notebook, download the dataset and place the images in `data/MPX/` and `data/ETC/`. Each image file name is the `ImageID` from `data/metadata.csv` with a `.jpg` extension.
 
+![Sample images from each class](figures/sample_images.png)
+
 ## Methodology
 
 ### Segmentation
@@ -43,6 +45,8 @@ The lesion is separated from surrounding skin before feature extraction.
 4. Apply Otsu thresholding to binarize the map
 5. Apply morphological closing and opening with a 5 x 5 elliptical kernel
 6. Keep only the largest connected component
+
+![Lesion segmentation (LAB + Otsu + morphology)](figures/segmentation_example.png)
 
 ### Handcrafted features
 
@@ -121,6 +125,10 @@ Classification report for the best model (SVM + CNN-only):
 | Macro Avg | 0.86 | 0.85 | 0.85 |
 | Weighted Avg | 0.86 | 0.86 | 0.85 |
 
+![ROC curves for SVM across feature sets](figures/roc_curves.png)
+
+![Confusion matrix for the best model](figures/confusion_matrix.png)
+
 ## Analysis
 
 Four insights come out of the experiments.
@@ -128,6 +136,10 @@ Four insights come out of the experiments.
 **CNN features are highly effective.** The CNN-only representation beats the handcrafted-only baseline across all classifiers. The 512-dimensional embeddings capture lesion shape, color distribution, and surface texture. This works even without fine-tuning on the target dataset.
 
 **Handcrafted features carry real signal.** The best handcrafted-only result is 0.840 AUC with XGBoost. Color and GLCM texture contribute the most. This matches dermatological knowledge. MPX lesions have red-purple hues and specific surface textures such as umbilicated vesicles.
+
+![Feature importance by category](figures/category_importance.png)
+
+![t-SNE of the hybrid selected feature space](figures/tsne_hybrid.png)
 
 **Hybrid does not beat CNN-only on this dataset.** The dataset has only 228 images. The 667-dimensional full hybrid risks overfitting. Feature selection reduces it to 200 dimensions, but the hybrid still does not surpass CNN-only. With a larger dataset, the hybrid might win because handcrafted features can add information the ImageNet-trained CNN misses.
 
