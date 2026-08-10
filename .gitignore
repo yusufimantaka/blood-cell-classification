@@ -3,7 +3,6 @@
 __pycache__/
 *.pyo
 *.pyd
-*.pycache/
 
 # Virtualenv / env files
 venv/
@@ -32,7 +31,3 @@ dist/
 
 # Node (if present)
 node_modules/
-
-# Keep an example or README in repo
-!README.mdtectonic
-assets/SampleVideo_*.mp4
